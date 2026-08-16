@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo }}</title>
+    <link rel="stylesheet" href="{% static 'productos/css/styleP2.css' %}">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="encabezado">
+            <h1>{{ titulo }}</h1>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {% if formulario.non_field_errors %}
+                <div class="errores-generales">{{ formulario.non_field_errors }}</div>
+            {% endif %}
+
+            <div class="form-grupo">
+                <label for="{{ formulario.nombre.id_for_label }}">Nombre</label>
+                {{ formulario.nombre }}
+                {{ formulario.nombre.errors }}
+            </div>
+
+            <div class="form-grupo">
+                <label for="{{ formulario.categoria.id_for_label }}">Categoría</label>
+                {{ formulario.categoria }}
+                {{ formulario.categoria.errors }}
+            </div>
+
+            <div class="form-grupo">
+                <label for="{{ formulario.precio.id_for_label }}">Precio</label>
+                {{ formulario.precio }}
+                {{ formulario.precio.errors }}
+            </div>
+
+            <div class="form-grupo">
+                <label for="{{ formulario.imagen.id_for_label }}">Imagen</label>
+                <input type="file" name="imagen" id="{{ formulario.imagen.id_for_label }}" accept="image/*" onchange="mostrarVistaPrevia(this)">
+                {{ formulario.imagen.errors }}
+
+                {% if formulario.instance.pk and formulario.instance.imagen %}
+                    <img id="vista-previa" class="vista-previa" src="{{ formulario.instance.imagen.url }}">
+                {% else %}
+                    <img id="vista-previa" class="vista-previa" style="display:none;">
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-crear">Guardar</button>
+            <a href="{% url 'productos:lista' %}" class="btn btn-editar">Cancelar</a>
+        </form>
+    </div>
+
+</body>
+</html>

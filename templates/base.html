@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mi Tienda{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="navbar">
+        <span class="marca">Tienda</span>
+        <nav>
+            <a href="{% url 'categorias:lista' %}">Categorías</a>
+            <a href="{% url 'productos:lista' %}">Productos</a>
+        </nav>
+    </div>
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
